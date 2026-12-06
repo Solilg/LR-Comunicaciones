@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR Comunicaciones · Celulares, accesorios y servicio técnico en Marcos Paz</title>
+<meta name="description" content="LR Comunicaciones: servicio técnico de celulares, accesorios, gamer, electro y más. 20 años de experiencia en Marcos Paz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#07080b;
+  --ink:#0d0f14;
+  --panel:#12151c;
+  --panel-2:#181c25;
+  --line:#232836;
+  --gray-1:#e9ecf2;
+  --gray-2:#b4bac8;
+  --gray-3:#7c8496;
+  --white:#ffffff;
+  --blue:#3d7bff;
+  --blue-2:#6aa0ff;
+  --blue-deep:#1a3a8a;
+  --radius:18px;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--gray-1);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-2);font-weight:600}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--blue)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--white);line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin:.6rem 0 1rem}
+.lead{color:var(--gray-2);max-width:56ch;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--white);color:var(--black)}
+.btn-primary:hover{background:var(--blue);color:var(--white);transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--blue)}
+.btn-ghost{border-color:var(--line);color:var(--white)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue-2)}
+.btn svg{width:18px;height:18px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+.nav.scrolled{background:rgba(7,8,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand img{width:46px;height:46px}
+.brand span{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--white);letter-spacing:.02em}
+.brand small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.35em;color:var(--gray-3);font-weight:600;margin-top:-4px}
+.nav-links{display:flex;gap:2rem;font-size:.9rem;color:var(--gray-2)}
+.nav-links a:hover{color:var(--white)}
+.nav .btn{padding:.6rem 1.2rem;font-size:.85rem}
+.burger{display:none;background:none;border:0;color:var(--white);cursor:pointer}
+.burger svg{width:28px;height:28px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 60% at 78% 45%,rgba(61,123,255,.18),transparent 60%),
+  radial-gradient(40% 40% at 10% 90%,rgba(61,123,255,.08),transparent 60%);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.25;mask-image:radial-gradient(70% 70% at 60% 40%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,5.6rem);margin:1.2rem 0}
+.hero h1 em{font-style:italic;color:transparent;background:linear-gradient(90deg,var(--white),var(--blue-2));-webkit-background-clip:text;background-clip:text}
+.hero .cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+.hero-info{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:2.5rem;color:var(--gray-3);font-size:.85rem}
+.hero-info div{display:flex;align-items:center;gap:.5rem}
+.hero-info svg{width:16px;height:16px;color:var(--blue-2)}
+.logo-stage{position:relative;aspect-ratio:1;max-width:480px;margin-inline:auto;width:100%}
+.logo-stage img{position:relative;z-index:2;width:100%;filter:drop-shadow(0 0 40px rgba(61,123,255,.25))}
+.orbit{position:absolute;inset:-6%;border:1px solid rgba(106,160,255,.25);border-radius:50%;animation:spin 30s linear infinite}
+.orbit::after{content:"";position:absolute;top:50%;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 18px 4px var(--blue)}
+.orbit.o2{inset:-16%;border-style:dashed;border-color:rgba(255,255,255,.08);animation-duration:55s;animation-direction:reverse}
+.orbit.o2::after{background:var(--white);box-shadow:0 0 12px 2px rgba(255,255,255,.6);width:6px;height:6px;left:-3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);background:var(--ink);overflow:hidden;padding:1.1rem 0}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:slide 32s linear infinite}
+.marquee span{font-family:var(--serif);font-size:1.6rem;color:var(--gray-3);white-space:nowrap;display:flex;align-items:center;gap:3rem}
+.marquee span::after{content:"✦";color:var(--blue);font-size:.9rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3.5rem;flex-wrap:wrap}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:var(--black);padding:2.2rem 1.8rem}
+.stat b{display:block;font-family:var(--serif);font-size:3rem;color:var(--white);line-height:1}
+.stat b i{font-style:normal;color:var(--blue)}
+.stat span{color:var(--gray-3);font-size:.9rem}
+
+/* SERVICIO TECNICO */
+.tech{background:var(--ink);position:relative}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;transition:.3s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:auto -40% -60% auto;width:200px;height:200px;background:radial-gradient(circle,rgba(61,123,255,.22),transparent 70%);opacity:0;transition:.4s}
+.svc:hover{border-color:rgba(61,123,255,.5);transform:translateY(-4px)}
+.svc:hover::before{opacity:1}
+.svc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);color:var(--blue-2);margin-bottom:1.4rem}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font-family:var(--sans);font-size:1.12rem;font-weight:700;margin-bottom:.5rem}
+.svc p{color:var(--gray-3);font-size:.93rem}
+.steps{margin-top:4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:st}
+.step{border-top:1px solid var(--line);padding-top:1.4rem;counter-increment:st}
+.step::before{content:"0" counter(st);font-family:var(--serif);font-size:1.4rem;color:var(--blue-2);display:block;margin-bottom:.4rem}
+.step h4{color:var(--white);font-size:1rem;margin-bottom:.3rem}
+.step p{color:var(--gray-3);font-size:.88rem}
+
+/* PRODUCTOS */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.5rem}
+.chip{padding:.55rem 1.15rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--gray-2);font-family:inherit;font-size:.88rem;font-weight:500;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--gray-3);color:var(--white)}
+.chip.active{background:var(--white);color:var(--black);border-color:var(--white)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.3s;animation:fade .45s both}
+.card:hover{border-color:rgba(61,123,255,.55);transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(61,123,255,.35)}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.card .ph{background:#fff;aspect-ratio:1/1;display:grid;place-items:center;padding:1.4rem;position:relative}
+.card .ph img{max-height:100%;object-fit:contain;transition:.4s}
+.card:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;top:.8rem;left:.8rem;background:var(--black);color:var(--white);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px;font-weight:600}
+.tag.hot{background:var(--blue)}
+.card .body{padding:1.2rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card .brand-name{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-2);font-weight:700}
+.card h3{font-family:var(--sans);font-size:1.02rem;font-weight:700;line-height:1.3}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:.25rem;margin:.2rem 0 .6rem}
+.card li{font-size:.82rem;color:var(--gray-3);padding-left:1rem;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--gray-3)}
+.card .ask{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem;border-radius:12px;border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--white);transition:.2s}
+.card .ask:hover{background:var(--blue);border-color:var(--blue)}
+.card .ask svg{width:16px;height:16px}
+
+/* CATEGORIAS */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:4rem}
+.cat{border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;background:linear-gradient(180deg,var(--panel),var(--black));text-align:center;transition:.25s;cursor:pointer}
+.cat:hover{border-color:var(--blue)}
+.cat svg{width:30px;height:30px;color:var(--blue-2);margin:0 auto .7rem}
+.cat b{display:block;color:var(--white);font-size:.95rem}
+.cat span{font-size:.78rem;color:var(--gray-3)}
+
+/* SORTEO */
+.promo{padding:0 0 110px}
+.promo-box{position:relative;border-radius:28px;overflow:hidden;padding:4rem;background:linear-gradient(120deg,#0b1430 0%,#0d0f14 55%);border:1px solid rgba(61,123,255,.35);display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center}
+.promo-box::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(61,123,255,.35),transparent 65%)}
+.promo-box h2{font-size:clamp(2rem,4vw,3.2rem)}
+.promo-date{position:relative;z-index:1;text-align:center;border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:2rem;background:rgba(7,8,11,.5);backdrop-filter:blur(6px)}
+.promo-date b{display:block;font-family:var(--serif);font-size:5rem;line-height:1;color:var(--white)}
+.promo-date span{letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:var(--blue-2);font-weight:700}
+.promo-date p{color:var(--gray-2);margin-top:.6rem;font-size:.9rem}
+
+/* NOSOTROS */
+.about{background:var(--ink)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-card{border:1px solid var(--line);border-radius:28px;padding:3rem;background:var(--black);position:relative}
+.about-card .big{font-family:var(--serif);font-size:9rem;line-height:.85;color:var(--white)}
+.about-card .big i{font-style:normal;color:var(--blue)}
+.about-card p{color:var(--gray-2);margin-top:1rem}
+.checks{list-style:none;margin-top:1.8rem;display:grid;gap:.9rem}
+.checks li{display:flex;gap:.8rem;color:var(--gray-2)}
+.checks svg{flex:0 0 22px;width:22px;height:22px;color:var(--blue-2)}
+
+/* CONTACTO */
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem}
+.info-list{display:grid;gap:1rem;margin-top:2rem}
+.info{display:flex;gap:1rem;padding:1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.info .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--panel-2);display:grid;place-items:center;color:var(--blue-2)}
+.info .ic svg{width:22px;height:22px}
+.info b{color:var(--white);display:block;font-size:.95rem}
+.info span{color:var(--gray-3);font-size:.9rem}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:420px;filter:grayscale(1) invert(.92) contrast(.9)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0}
+.map-wrap{position:relative}
+.map-link{position:absolute;left:1rem;bottom:1rem;z-index:2}
+
+/* PRECIO / CARRITO */
+.price{display:flex;align-items:baseline;gap:.5rem;margin-top:auto}
+.price b{font-size:1.25rem;color:var(--white);font-weight:800;letter-spacing:-.01em}
+.price s{font-size:.8rem;color:var(--gray-3)}
+.add{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.72rem;border-radius:12px;border:1px solid var(--line);background:transparent;font-family:inherit;font-size:.86rem;font-weight:700;color:var(--white);cursor:pointer;transition:.2s}
+.add:hover{background:var(--blue);border-color:var(--blue)}
+.add.added{background:var(--white);color:var(--black);border-color:var(--white)}
+.add svg{width:17px;height:17px}
+.cart-btn{position:relative;background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--white);cursor:pointer;transition:.2s}
+.cart-btn:hover{border-color:var(--blue);color:var(--blue-2)}
+.cart-btn svg{width:20px;height:20px}
+.cart-btn .badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--blue);color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:.25s}
+.cart-btn .badge.show{transform:scale(1)}
+.cart-btn.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.18)}}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--ink);border-left:1px solid var(--line);z-index:90;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.5rem;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:1.8rem}
+.x{background:none;border:0;color:var(--gray-2);cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.x:hover{background:var(--panel-2);color:var(--white)}
+.x svg{width:20px;height:20px}
+.drawer{overflow-y:auto}
+.items{flex:1 0 auto;min-height:150px;padding:1rem 1.5rem;display:flex;flex-direction:column;gap:.9rem}
+.empty{margin:auto;text-align:center;color:var(--gray-3);padding:3rem 1rem}
+.empty svg{width:48px;height:48px;margin:0 auto 1rem;color:var(--line)}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.item img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;padding:5px}
+.item h4{font-size:.88rem;color:var(--white);line-height:1.3;font-weight:600}
+.item .p{font-size:.82rem;color:var(--gray-3)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:.4rem;width:max-content}
+.qty button{background:none;border:0;color:var(--white);width:28px;height:28px;cursor:pointer;font-size:1rem}
+.qty span{min-width:22px;text-align:center;font-size:.85rem;font-weight:700}
+.item .sub{text-align:right;font-weight:700;color:var(--white);font-size:.92rem}
+.item .rm{display:block;margin-top:.3rem;background:none;border:0;color:var(--gray-3);font-size:.75rem;cursor:pointer;font-family:inherit;margin-left:auto}
+.item .rm:hover{color:#ff7b7b}
+.checkout{border-top:1px solid var(--line);padding:1.2rem 1.5rem 1.5rem;display:grid;gap:.9rem;background:var(--black)}
+.checkout label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-3);font-weight:700;display:block;margin-bottom:.4rem}
+.checkout input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;color:var(--white);font-family:inherit;font-size:.9rem}
+.checkout input:focus{outline:none;border-color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.opts input{display:none}
+.opts label{margin:0;letter-spacing:0;text-transform:none;font-size:.8rem;font-weight:600;color:var(--gray-2);border:1px solid var(--line);border-radius:999px;padding:.42rem .8rem;cursor:pointer}
+.opts input:checked+label{background:var(--white);color:var(--black);border-color:var(--white)}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total span{color:var(--gray-2)}
+.total b{font-size:1.6rem;color:var(--white)}
+.note{font-size:.75rem;color:var(--gray-3)}
+.btn-wa{background:#25d366;color:#05210f;justify-content:center;width:100%}
+.btn-wa:hover{background:#2ee173;transform:translateY(-2px)}
+.btn-wa:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--white);color:var(--black);padding:.8rem 1.3rem;border-radius:999px;font-weight:700;font-size:.88rem;z-index:100;transition:.35s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{transform:translate(-50%,0)}
+
+/* MEDIOS DE PAGO */
+.pay{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
+.pay>div{border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;display:flex;gap:.9rem;align-items:center;background:var(--panel)}
+.pay svg{flex:0 0 26px;width:26px;height:26px;color:var(--blue-2)}
+.pay b{display:block;color:var(--white);font-size:.95rem}
+.pay span{font-size:.8rem;color:var(--gray-3)}
+
+footer{border-top:1px solid var(--line);padding:3rem 0;color:var(--gray-3);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+footer .social{display:flex;gap:.8rem}
+footer .social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gray-2);transition:.2s}
+footer .social a:hover{border-color:var(--blue);color:var(--blue-2)}
+footer .social svg{width:18px;height:18px}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);transition:.25s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero .wrap,.about .wrap,.contact .wrap,.promo-box{grid-template-columns:1fr}
+  .logo-stage{max-width:340px;order:-1}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .products{grid-template-columns:repeat(3,1fr)}
+  .pay{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .steps,.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .nav-links,.nav .btn{display:none}
+  .burger{display:block}
+  .nav-links.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,8,11,.97);border-bottom:1px solid var(--line);padding:1rem 4%}
+  .nav-links.open a{padding:.9rem 0;border-bottom:1px solid var(--line)}
+  section{padding:80px 0}
+  .services{grid-template-columns:1fr}
+  .products{grid-template-columns:repeat(2,1fr);gap:.8rem}
+  .card .body{padding:1rem}
+  .card ul{display:none}
+  .add{font-size:.78rem;padding:.6rem .3rem}
+  .price b{font-size:1.05rem}
+  .price s{display:none}
+  .pay{grid-template-columns:1fr}
+  .nav-right .btn{display:none}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .promo-box{padding:2.2rem}
+  .about-card .big{font-size:6rem}
+  .hero{padding-top:110px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand">
+      <img src="img/logo-blanco.png" alt="LR Comunicaciones">
+      <div><span>LR</span><small>COMUNICACIONES</small></div>
+    </a>
+    <nav class="nav-links" id="links">
+      <a href="#servicio">Servicio técnico</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary" href="#" data-wa="Hola LR! Quería hacer una consulta">Escribinos</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Ver carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Marcos Paz · desde hace 20 años</span>
+      <h1>Tu celu, <em>en las mejores manos.</em></h1>
+      <p class="lead">Servicio técnico de celulares, accesorios, audio, gamer, PC y electro. Todo lo que necesitás para estar conectado, en un solo lugar y con la atención de siempre.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#" data-wa="Hola LR! Quiero consultar por una reparación de celular">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+          Consultar reparación
+        </a>
+        <a class="btn btn-ghost" href="#productos">Ver productos</a>
+      </div>
+      <div class="hero-info">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Dr. Marcos Paz 1769</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lun a Sáb · 9 a 13 y 16:30 a 20 hs</div>
+      </div>
+    </div>
+    <div class="logo-stage">
+      <div class="orbit"></div>
+      <div class="orbit o2"></div>
+      <img src="img/logo-blanco.png" alt="Logo LR Comunicaciones">
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Servicio técnico</span><span>Celulares nuevos</span><span>Auriculares</span><span>Cargadores</span><span>Cables</span><span>Gamer</span><span>PC</span><span>Electro</span><span>Bazar</span><span>Bicis</span>
+    <span>Servicio técnico</span><span>Celulares nuevos</span><span>Auriculares</span><span>Cargadores</span><span>Cables</span><span>Gamer</span><span>PC</span><span>Electro</span><span>Bazar</span><span>Bicis</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section style="padding-bottom:0">
+  <div class="wrap reveal">
+    <div class="stats">
+      <div class="stat"><b>20<i>+</i></b><span>años de experiencia</span></div>
+      <div class="stat"><b>3K</b><span>seguidores que nos eligen</span></div>
+      <div class="stat"><b>10</b><span>rubros en un solo local</span></div>
+      <div class="stat"><b>6</b><span>días a la semana abiertos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIO TECNICO -->
+<section id="servicio" class="tech" style="margin-top:110px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Servicio técnico</span>
+        <h2>Reparamos tu celular<br>sin vueltas.</h2>
+      </div>
+      <p class="lead">Diagnóstico claro, presupuesto antes de reparar y repuestos de calidad. Traelo al local o escribinos y te asesoramos.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="m9 8 6 6M15 8l-3 3"/></svg></div><h3>Cambio de pantalla y módulo</h3><p>Pantallas rotas, táctil que no responde, manchas o líneas. Módulos para las marcas más usadas.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M8 10l-2 2h4l-2 2"/></svg></div><h3>Cambio de batería</h3><p>¿Se descarga rápido o se apaga solo? Recuperá la autonomía de tu equipo con una batería nueva.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2v4M15 2v4M7 6h10v5a5 5 0 0 1-10 0z"/><path d="M12 16v6"/></svg></div><h3>Pin de carga</h3><p>Si no carga, carga lento o hay que mover el cable, revisamos y cambiamos el conector.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="m9 9 2 2 4-4"/></svg></div><h3>Software y configuración</h3><p>Actualizaciones, equipos lentos, cuentas, respaldo de fotos y contactos, puesta a punto.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3>Cámaras, audio y botones</h3><p>Cámara borrosa, parlante o micrófono que no se escucha, botones trabados.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 1"/></svg></div><h3>Diagnóstico y presupuesto</h3><p>Revisamos el equipo y te pasamos un presupuesto claro antes de hacer cualquier trabajo.</p></div>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h4>Traés tu equipo</h4><p>Pasá por el local o consultanos antes por WhatsApp.</p></div>
+      <div class="step"><h4>Lo revisamos</h4><p>Detectamos la falla y te explicamos qué tiene.</p></div>
+      <div class="step"><h4>Te presupuestamos</h4><p>Sabés cuánto cuesta y cuánto tarda antes de arrancar.</p></div>
+      <div class="step"><h4>Retirás funcionando</h4><p>Te lo entregamos probado y listo para usar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Productos</span>
+        <h2>Lo que encontrás<br>en el local.</h2>
+      </div>
+      <p class="lead">Armá tu pedido, agregalo al carrito y envialo por WhatsApp. Te confirmamos stock y coordinamos el retiro o envío.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="products" id="grid"></div>
+
+    <div class="pay reveal" id="pagos">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6M18 9v6"/></svg><div><b>Efectivo</b><span>Pagás al retirar en el local</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h18M5 10V20M19 10V20M9 14v3M15 14v3M3 20h18M12 3 3 8h18z"/></svg><div><b>Transferencia</b><span>Te pasamos alias / CBU</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><div><b>Tarjeta de débito</b><span>Todas las tarjetas</span></div></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M15 15h3"/></svg><div><b>Tarjeta de crédito</b><span>Consultá cuotas y recargo</span></div></div>
+    </div>
+    <p class="note" style="margin-top:1rem">* Precios de referencia, sujetos a cambios sin previo aviso. Confirmamos precio final y stock por WhatsApp.</p>
+
+    <div class="cats">
+      <div class="cat reveal" data-go="Accesorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><b>Celulares nuevos</b><span>Consultá modelos</span></div>
+      <div class="cat reveal" data-go="Accesorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Cargadores</b><span>Originales y genéricos</span></div>
+      <div class="cat reveal" data-go="PC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><b>PC</b><span>Periféricos y más</span></div>
+      <div class="cat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16 10 8h5l3 8M9 8h3"/></svg><b>Bicis</b><span>Consultá en el local</span></div>
+      <div class="cat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 9h14l-1 11H6zM9 9V6a3 3 0 0 1 6 0v3"/></svg><b>Bazar</b><span>Para el hogar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SORTEO -->
+<section class="promo">
+  <div class="wrap">
+    <div class="promo-box reveal">
+      <div style="position:relative;z-index:1">
+        <span class="eyebrow">Gran sorteo LR</span>
+        <h2>¿Y si te ganás<br>una moto 0 km?</h2>
+        <p class="lead">Participá comprando en el local. Te esperamos en Dr. Marcos Paz 1769 para el sorteo de premios increíbles.</p>
+        <div class="cta" style="display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#" data-wa="Hola LR! Quiero saber cómo participar del sorteo">Quiero participar</a>
+        </div>
+      </div>
+      <div class="promo-date">
+        <span>Enero</span>
+        <b>09</b>
+        <p>19:00 hs · en el local</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="about">
+  <div class="wrap">
+    <div class="about-card reveal">
+      <div class="big">20<i>.</i></div>
+      <p style="font-size:1.1rem;color:var(--white)">años acompañando a Marcos Paz.</p>
+      <p>Empezamos con celulares y hoy somos el lugar del barrio para resolver todo lo que tenga que ver con tecnología: reparaciones, accesorios, gamer, electro y mucho más.</p>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Nosotros</span>
+      <h2>Atención de barrio,<br>experiencia de sobra.</h2>
+      <p class="lead">En LR Comunicaciones te atendemos en persona, te explicamos las cosas claras y te ayudamos a elegir lo que de verdad necesitás.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Más de 20 años en el rubro de la telefonía.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Presupuesto claro antes de cada reparación.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Variedad de rubros: de un cable a una heladera.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Sorteos y promociones para nuestros clientes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>Vení a visitarnos.</h2>
+      <p class="lead">Estamos en el centro de Marcos Paz. Escribinos para consultar precios, stock o el estado de tu reparación.</p>
+      <div class="info-list">
+        <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Dirección</b><span><a href="https://www.google.com/maps/search/?api=1&query=Dr.+Marcos+Paz+1769%2C+Marcos+Paz%2C+Buenos+Aires" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Dr. Marcos Paz 1769, Marcos Paz, Buenos Aires</a></span></div></div>
+        <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></div><div><b>WhatsApp</b><span><a href="#" data-wa="Hola LR! Quería hacer una consulta">11 4172-3592</a></span></div></div>
+        <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Horarios</b><span>Lunes a sábados · 9:00 a 13:00 y 16:30 a 20:00 hs</span></div></div>
+        <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div><div><b>Instagram</b><span><a href="https://www.instagram.com/lr__comunicaciones/" target="_blank" rel="noopener">@lr__comunicaciones</a></span></div></div>
+        <a class="btn btn-primary" href="#" data-wa="Hola LR! Quería hacer una consulta" style="justify-content:center;margin-top:.5rem">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+          Escribinos por WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="map-wrap reveal">
+      <a class="btn btn-primary map-link" href="https://www.google.com/maps/search/?api=1&query=Dr.+Marcos+Paz+1769%2C+Marcos+Paz%2C+Buenos+Aires" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Cómo llegar
+      </a>
+      <div class="map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa LR Comunicaciones"
+        src="https://maps.google.com/maps?q=Dr.%20Marcos%20Paz%201769%2C%20Marcos%20Paz%2C%20Buenos%20Aires&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#inicio" class="brand"><img src="img/logo-blanco.png" alt=""><div><span>LR</span><small>COMUNICACIONES</small></div></a>
+    <p>© 2026 LR Comunicaciones · Marcos Paz, Buenos Aires</p>
+    <div class="social">
+      <a href="https://www.instagram.com/lr__comunicaciones/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="#" data-wa="Hola LR!" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito">
+  <header>
+    <h3>Tu pedido</h3>
+    <button class="x" id="closeCart" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="items" id="items"></div>
+  <div class="checkout" id="checkout">
+    <div><label for="cName">Tu nombre</label><input id="cName" placeholder="Ej: Juan Pérez" autocomplete="name"></div>
+    <div><label>Entrega</label>
+      <div class="opts">
+        <input type="radio" name="ent" id="e1" value="Retiro en el local" checked><label for="e1">Retiro en el local</label>
+        <input type="radio" name="ent" id="e2" value="Envío a domicilio (a coordinar)"><label for="e2">Envío a domicilio</label>
+      </div>
+    </div>
+    <div><label>Medio de pago</label>
+      <div class="opts">
+        <input type="radio" name="pago" id="p1" value="Efectivo" checked><label for="p1">Efectivo</label>
+        <input type="radio" name="pago" id="p2" value="Transferencia"><label for="p2">Transferencia</label>
+        <input type="radio" name="pago" id="p3" value="Débito"><label for="p3">Débito</label>
+        <input type="radio" name="pago" id="p4" value="Crédito"><label for="p4">Crédito</label>
+      </div>
+    </div>
+    <div class="total"><span>Total estimado</span><b id="total">$0</b></div>
+    <p class="note">Precios de referencia. Te confirmamos stock y precio final por WhatsApp.</p>
+    <button class="btn btn-wa" id="sendWa">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+      Finalizar pedido por WhatsApp
+    </button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<a class="wa-float" href="#" data-wa="Hola LR! Quería hacer una consulta" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+</a>
+
+<script>
+// WhatsApp del negocio (formato internacional, sin + ni espacios)
+const WHATSAPP = "5491141723592";
+
+// Precios de referencia (ejemplo para la demo)
+const PRODUCTS = [
+  {id:"m10", cat:"Auriculares", brand:"M10", name:"Auriculares Bluetooth M10 TWS", img:"m10.webp", price:18900, old:24000, tag:"Más vendido", hot:true, specs:["Bluetooth 5.3","Display LED de batería","Estuche que funciona como power bank"]},
+  {id:"ps4", cat:"Gamer", brand:"Sony", name:"Joystick DualShock 4 PS4 · Rojo", img:"ps4.jpg", price:79900, tag:"Gamer", specs:["Inalámbrico Bluetooth","Touchpad y vibración","Batería recargable"]},
+  {id:"kuromi", cat:"Auriculares", brand:"Kuromi", name:"Auriculares inalámbricos KE-300", img:"kuromi.webp", price:27500, tag:"Nuevo", specs:["Bluetooth","Diseño plegable","Edición Kuromi"]},
+  {id:"headset", cat:"Gamer", brand:"GTC", name:"Headset Gamer RGB", img:"headset.webp", price:32900, specs:["Parlantes de 40 mm","Iluminación LED rainbow","Banda ajustable y micrófono"]},
+  {id:"silla1", cat:"Gamer", brand:"Novohome", name:"Silla Gamer · Blanca y negra", img:"silla1.webp", price:279000, old:329000, specs:["Reposacabezas y soporte lumbar","Base con ruedas, giro 360°","Apoyapiés retráctil"]},
+  {id:"silla2", cat:"Gamer", brand:"Novohome", name:"Silla Gamer · Roja y negra", img:"silla2.webp", price:279000, old:329000, specs:["Reposacabezas y soporte lumbar","Base con ruedas, giro 360°","Apoyapiés retráctil"]},
+  {id:"joypad", cat:"Gamer", brand:"UCOM", name:"Joystick PC Dual Shock USB", img:"joypad.jpg", price:13900, specs:["Conexión USB plug & play","Doble analógico","Vibración"]},
+  {id:"samsung", cat:"Auriculares", brand:"Samsung", name:"Auriculares AKG USB Tipo C", img:"samsung.jpg", price:15900, specs:["Sonido sintonizado por AKG","Control y micrófono","Conector USB-C"]},
+  {id:"motorola", cat:"Auriculares", brand:"Motorola", name:"Auriculares Type-C Earphones", img:"motorola.webp", price:14500, specs:["Conector USB-C","Micrófono integrado","Sonido claro sin pérdidas"]},
+  {id:"mouse", cat:"PC", brand:"Aitech", name:"Mouse inalámbrico AI-202", img:"mouse.jpg", price:11900, specs:["Inalámbrico 2.4 GHz + BT","Receptor USB nano","Diseño ergonómico"]},
+  {id:"mousergb", cat:"PC", brand:"TKOT", name:"Mouse Gamer RGB TK-M03", img:"mousergb.webp", price:9500, specs:["Luces RGB","Hasta 1600 DPI","Conexión USB"]},
+  {id:"lightning", cat:"Cables", brand:"Apple", name:"Cable Lightning a USB (1 m)", img:"lightning.webp", price:24900, specs:["Carga y sincronización","Compatible iPhone / iPad","Largo 1 metro"]},
+  {id:"hdmi", cat:"Cables", brand:"Bali", name:"Cable HDMI reforzado 4K", img:"hdmi.webp", price:8900, specs:["Resolución 4K","Mallado reforzado","Conectores resistentes"]},
+  {id:"soporte", cat:"Accesorios", brand:"GTC", name:"Soporte Office Prostand plegable", img:"soporte.webp", price:14900, specs:["Metálico y plegable","Ángulo y altura regulables","Para celular y tablet"]},
+  {id:"tv", cat:"Electro", brand:"RCA", name:"Smart TV 32\" HD Android", img:"tv.png", price:319000, old:369000, tag:"Oferta", hot:true, specs:["Android TV","HD Ready · HDMI · Wi-Fi","Apps de streaming"]},
+  {id:"heladera", cat:"Electro", brand:"Enova", name:"Heladera No Frost 300 L", img:"heladera.png", price:899000, specs:["Sistema No Frost","Freezer superior","Acero / gris"]},
+  {id:"lavarropas", cat:"Electro", brand:"Enova", name:"Lavarropas carga frontal 6 kg", img:"lavarropas.jpg", price:649000, specs:["Carga frontal 6 kg","Múltiples programas","Display digital"]},
+  {id:"horno", cat:"Electro", brand:"Lusqtoff", name:"Horno eléctrico 60 litros", img:"horno.webp", price:219000, specs:["Capacidad 60 L","2000 W","Timer y control de temperatura"]},
+  {id:"cocina", cat:"Electro", brand:"Usman", name:"Cocina semi-industrial Compact", img:"cocina.jpg", price:529000, tag:"Hasta agotar stock", specs:["Horno con ladrillos refractarios","Acero inoxidable","Uso comercial"]},
+];
+
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString("es-AR");
+const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+
+// ---------- catálogo ----------
+const cats = ["Todos", ...new Set(PRODUCTS.map(p=>p.cat))];
+const filters = $('filters'), grid = $('grid');
+const cartIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><path d="M13 10v4M11 12h4"/></svg>';
+
+function render(cat){
+  grid.innerHTML = PRODUCTS.filter(p=>cat==="Todos"||p.cat===cat).map((p,i)=>`
+    <article class="card" style="animation-delay:${i*40}ms">
+      <div class="ph">${p.tag?`<span class="tag ${p.hot?'hot':''}">${p.tag}</span>`:''}<img src="img/p/${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="body">
+        <span class="brand-name">${p.brand}</span>
+        <h3>${p.name}</h3>
+        <ul>${p.specs.map(s=>`<li>${s}</li>`).join('')}</ul>
+        <div class="price"><b>${money(p.price)}</b>${p.old?`<s>${money(p.old)}</s>`:''}</div>
+        <button class="add" data-id="${p.id}">${cartIcon}Agregar al carrito</button>
+      </div>
+    </article>`).join('');
+  filters.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.cat===cat));
+}
+filters.innerHTML = cats.map(c=>`<button class="chip" data-cat="${c}">${c}</button>`).join('');
+filters.addEventListener('click',e=>{if(e.target.dataset.cat) render(e.target.dataset.cat)});
+document.querySelectorAll('.cat[data-go]').forEach(c=>c.addEventListener('click',()=>{render(c.dataset.go);filters.scrollIntoView({behavior:'smooth',block:'center'})}));
+render("Todos");
+
+// ---------- carrito ----------
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('lr-cart')) || {}; } catch(e) {}
+const byId = id => PRODUCTS.find(p=>p.id===id);
+
+function save(){ localStorage.setItem('lr-cart', JSON.stringify(cart)); }
+function count(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function total(){ return Object.entries(cart).reduce((s,[id,q])=>s+byId(id).price*q,0); }
+
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+
+function add(id){
+  cart[id]=(cart[id]||0)+1; save(); update();
+  const b=$('cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  toast('✓ ' + byId(id).name + ' agregado');
+}
+function setQty(id,q){ if(q<=0) delete cart[id]; else cart[id]=q; save(); update(); }
+
+function update(){
+  const n=count(); const badge=$('badge');
+  badge.textContent=n; badge.classList.toggle('show',n>0);
+  const ids=Object.keys(cart);
+  $('items').innerHTML = ids.length ? ids.map(id=>{const p=byId(id),q=cart[id];return `
+    <div class="item">
+      <img src="img/p/${p.img}" alt="">
+      <div><h4>${p.name}</h4><div class="p">${money(p.price)} c/u</div>
+        <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Restar">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="Sumar">+</button></div></div>
+      <div><div class="sub">${money(p.price*q)}</div><button class="rm" data-rm="${id}">Quitar</button></div>
+    </div>`}).join('')
+    : `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>Tu carrito está vacío.<br>Agregá productos para armar tu pedido.</div>`;
+  $('total').textContent=money(total());
+  $('checkout').style.display = ids.length ? '' : 'none';
+}
+
+grid.addEventListener('click',e=>{const b=e.target.closest('.add'); if(!b) return; add(b.dataset.id); b.classList.add('added'); b.innerHTML='✓ Agregado'; setTimeout(()=>{b.classList.remove('added');b.innerHTML=cartIcon+'Agregar al carrito'},1300);});
+$('items').addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]'); if(q) setQty(q.dataset.q,(cart[q.dataset.q]||0)+ +q.dataset.d);
+  const r=e.target.closest('[data-rm]'); if(r) setQty(r.dataset.rm,0);
+});
+
+function openCart(){ $('drawer').classList.add('open'); $('overlay').classList.add('open'); }
+function closeCart(){ $('drawer').classList.remove('open'); $('overlay').classList.remove('open'); }
+$('cartBtn').onclick=openCart; $('closeCart').onclick=closeCart; $('overlay').onclick=closeCart;
+addEventListener('keydown',e=>{if(e.key==='Escape') closeCart()});
+
+$('sendWa').onclick=()=>{
+  const name=$('cName').value.trim();
+  const ent=document.querySelector('input[name=ent]:checked').value;
+  const pago=document.querySelector('input[name=pago]:checked').value;
+  const lines=Object.entries(cart).map(([id,q])=>{const p=byId(id);return `• ${q} x ${p.name} — ${money(p.price*q)}`});
+  const msg = `¡Hola LR Comunicaciones! 👋 Quiero hacer este pedido:\n\n${lines.join('\n')}\n\n*Total estimado: ${money(total())}*\n\n` +
+    (name?`Nombre: ${name}\n`:'') + `Entrega: ${ent}\nMedio de pago: ${pago}\n\n¿Me confirman stock y precio final? ¡Gracias!`;
+  window.open(waLink(msg),'_blank','noopener');
+};
+update();
+
+// nav
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
+const links=document.getElementById('links');
+document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
