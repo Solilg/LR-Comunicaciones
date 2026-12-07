@@ -7,7 +7,9 @@
 <meta name="description" content="LR Comunicaciones: servicio técnico de celulares, accesorios, gamer, electro y más. 20 años de experiencia en Marcos Paz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/logo.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --black:#07080b;
@@ -236,6 +238,66 @@ section{padding:110px 0}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--white);color:var(--black);padding:.8rem 1.3rem;border-radius:999px;font-weight:700;font-size:.88rem;z-index:100;transition:.35s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.show{transform:translate(-50%,0)}
 
+/* FICHA DE PRODUCTO */
+.card{cursor:pointer}
+.zoom{position:absolute;right:.7rem;bottom:.7rem;background:rgba(7,8,11,.85);color:#fff;font-size:.7rem;font-weight:700;padding:.32rem .65rem;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
+.card:hover .zoom{opacity:1;transform:none}
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:2rem;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
+.modal.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.sheet{position:relative;width:min(1040px,100%);max-height:calc(100vh - 4rem);overflow:auto;background:var(--ink);border:1px solid var(--line);border-radius:24px;transform:translateY(20px) scale(.98);transition:transform .3s}
+.modal.open .sheet{transform:none}
+.sheet .x{position:absolute;top:1rem;right:1rem;z-index:3;background:rgba(7,8,11,.7)}
+.sheet-top{display:grid;grid-template-columns:1fr 1fr}
+.gallery{background:#fff;display:grid;place-items:center;padding:2.5rem;min-height:420px;position:relative}
+.gallery img{max-height:440px;width:100%;object-fit:contain;transition:filter .4s}
+.gallery img.loading{filter:blur(6px)}
+.buy{padding:2.4rem 2.2rem;display:flex;flex-direction:column;gap:.9rem}
+.buy .brand-name{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-2);font-weight:700}
+.buy h3{font-family:var(--sans);font-size:1.55rem;font-weight:700;line-height:1.25}
+.buy .sku{font-size:.78rem;color:var(--gray-3)}
+.buy .pr{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.buy .pr b{font-size:2.3rem;color:var(--white);font-weight:800;letter-spacing:-.02em}
+.buy .pr s{color:var(--gray-3)}
+.off{background:var(--blue);color:#fff;font-size:.75rem;font-weight:800;padding:.25rem .55rem;border-radius:6px}
+.perks{display:grid;gap:.55rem;padding:1rem 0;border-block:1px solid var(--line);font-size:.88rem;color:var(--gray-2)}
+.perks div{display:flex;gap:.6rem;align-items:center}
+.perks svg{width:18px;height:18px;color:var(--blue-2);flex:0 0 18px}
+.perks b{color:var(--white);font-weight:600}
+.hl{list-style:none;display:grid;gap:.35rem}
+.hl li{font-size:.88rem;color:var(--gray-2);padding-left:1.3rem;position:relative}
+.hl li::before{content:"✓";position:absolute;left:0;color:var(--blue-2);font-weight:800}
+.buy-row{display:flex;gap:.7rem;align-items:stretch;margin-top:.3rem}
+.buy-row .qty{margin:0;height:auto}
+.buy-row .qty button{width:38px;height:46px;font-size:1.15rem}
+.buy-row .btn{flex:1;justify-content:center}
+.ask-wa{font-size:.85rem;color:var(--gray-2);display:inline-flex;gap:.4rem;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.ask-wa:hover{color:var(--white)}
+.sheet-body{padding:2.2rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1.4fr .6fr;gap:2.5rem}
+.sheet-body h4{font-family:var(--serif);font-size:1.6rem;color:var(--white);font-weight:600;margin-bottom:.8rem}
+.sheet-body p{color:var(--gray-2);font-size:.95rem}
+.spec-group{margin-top:1.4rem}
+.spec-group h5{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-2);margin-bottom:.4rem}
+.spec{width:100%;border-collapse:collapse;font-size:.88rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.spec tr:nth-child(odd){background:var(--panel)}
+.spec th{text-align:left;font-weight:500;color:var(--gray-3);padding:.6rem .9rem;width:45%}
+.spec td{color:var(--white);padding:.6rem .9rem}
+.box-list{list-style:none;display:grid;gap:.5rem}
+.box-list li{display:flex;gap:.6rem;font-size:.9rem;color:var(--gray-2);padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.box-list li::before{content:"▪";color:var(--blue-2)}
+.disclaimer{font-size:.75rem;color:var(--gray-3);margin-top:1.2rem}
+@media (max-width:860px){
+  .modal{padding:0;place-items:end stretch}
+  .sheet{border-radius:22px 22px 0 0;max-height:94vh;width:100%}
+  .sheet-top,.sheet-body{grid-template-columns:1fr}
+  .gallery{min-height:0;padding:1.5rem}
+  .gallery img{max-height:260px}
+  .buy{padding:1.4rem 1.3rem 1.2rem}
+  .buy .pr b{font-size:1.9rem}
+  .sheet-body{padding:1.4rem 1.3rem 6rem;gap:1.5rem}
+  .buy-row{position:fixed;left:0;right:0;bottom:0;background:var(--black);border-top:1px solid var(--line);padding:.8rem 1rem;margin:0;z-index:4}
+}
+
 /* MEDIOS DE PAGO */
 .pay{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
 .pay>div{border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;display:flex;gap:.9rem;align-items:center;background:var(--panel)}
@@ -294,7 +356,7 @@ footer .social svg{width:18px;height:18px}
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#inicio" class="brand">
-      <img src="img/logo-blanco.png" alt="LR Comunicaciones">
+      <img src="img/logo-sm.webp" alt="LR Comunicaciones" width="46" height="46">
       <div><span>LR</span><small>COMUNICACIONES</small></div>
     </a>
     <nav class="nav-links" id="links">
@@ -337,7 +399,7 @@ footer .social svg{width:18px;height:18px}
     <div class="logo-stage">
       <div class="orbit"></div>
       <div class="orbit o2"></div>
-      <img src="img/logo-blanco.png" alt="Logo LR Comunicaciones">
+      <img src="img/logo.webp" alt="Logo LR Comunicaciones" width="620" height="620" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -493,7 +555,7 @@ footer .social svg{width:18px;height:18px}
 
 <footer>
   <div class="wrap">
-    <a href="#inicio" class="brand"><img src="img/logo-blanco.png" alt=""><div><span>LR</span><small>COMUNICACIONES</small></div></a>
+    <a href="#inicio" class="brand"><img src="img/logo-sm.webp" alt="" width="46" height="46" loading="lazy"><div><span>LR</span><small>COMUNICACIONES</small></div></a>
     <p>© 2026 LR Comunicaciones · Marcos Paz, Buenos Aires</p>
     <div class="social">
       <a href="https://www.instagram.com/lr__comunicaciones/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -533,6 +595,45 @@ footer .social svg{width:18px;height:18px}
     </button>
   </div>
 </aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="sheet" id="sheet">
+    <button class="x" id="closeModal" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-top">
+      <div class="gallery"><img id="mImg" alt=""></div>
+      <div class="buy">
+        <span class="brand-name" id="mBrand"></span>
+        <h3 id="mName"></h3>
+        <span class="sku" id="mSku"></span>
+        <div class="pr" id="mPrice"></div>
+        <div class="perks">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>Mismo precio</b> en efectivo o transferencia</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Débito y crédito · <b>consultá cuotas</b></span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Retiro gratis</b> en Dr. Marcos Paz 1769</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Garantía</b> oficial del fabricante</span></div>
+        </div>
+        <ul class="hl" id="mHl"></ul>
+        <div class="buy-row">
+          <div class="qty"><button id="mMinus" aria-label="Restar">−</button><span id="mQty">1</span><button id="mPlus" aria-label="Sumar">+</button></div>
+          <button class="btn btn-primary" id="mAdd">Agregar al carrito</button>
+        </div>
+        <a class="ask-wa" id="mAsk" target="_blank" rel="noopener">Consultar por este producto en WhatsApp</a>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div>
+        <h4>Descripción</h4>
+        <p id="mDesc"></p>
+        <div id="mSpecs"></div>
+      </div>
+      <div>
+        <h4>Qué incluye</h4>
+        <ul class="box-list" id="mBox"></ul>
+        <p class="disclaimer">Imágenes ilustrativas. Las características pueden variar según el lote o modelo disponible. Consultanos antes de comprar.</p>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <a class="wa-float" href="#" data-wa="Hola LR! Quería hacer una consulta" aria-label="WhatsApp">
@@ -567,6 +668,8 @@ const PRODUCTS = [
 ];
 
 const $ = id => document.getElementById(id);
+const base = p => p.img.replace(/\.\w+$/,'');
+const sm = p => `img/p/sm/${base(p)}.webp`, lg = p => `img/p/lg/${base(p)}.webp`;
 const money = n => "$" + n.toLocaleString("es-AR");
 const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
@@ -578,8 +681,8 @@ const cartIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 
 function render(cat){
   grid.innerHTML = PRODUCTS.filter(p=>cat==="Todos"||p.cat===cat).map((p,i)=>`
-    <article class="card" style="animation-delay:${i*40}ms">
-      <div class="ph">${p.tag?`<span class="tag ${p.hot?'hot':''}">${p.tag}</span>`:''}<img src="img/p/${p.img}" alt="${p.name}" loading="lazy"></div>
+    <article class="card" data-open="${p.id}" style="animation-delay:${i*40}ms">
+      <div class="ph">${p.tag?`<span class="tag ${p.hot?'hot':''}">${p.tag}</span>`:''}<img src="${sm(p)}" alt="${p.name}" loading="lazy" decoding="async" width="300" height="300"><span class="zoom">Ver detalle</span></div>
       <div class="body">
         <span class="brand-name">${p.brand}</span>
         <h3>${p.name}</h3>
@@ -594,6 +697,121 @@ filters.innerHTML = cats.map(c=>`<button class="chip" data-cat="${c}">${c}</butt
 filters.addEventListener('click',e=>{if(e.target.dataset.cat) render(e.target.dataset.cat)});
 document.querySelectorAll('.cat[data-go]').forEach(c=>c.addEventListener('click',()=>{render(c.dataset.go);filters.scrollIntoView({behavior:'smooth',block:'center'})}));
 render("Todos");
+
+// Fichas técnicas (datos de referencia para la demo)
+const DETAILS = {
+  m10:{desc:"Auriculares in-ear totalmente inalámbricos con estuche de carga que además funciona como power bank para cargar tu celular. Pantalla LED que muestra el porcentaje de batería y control táctil en cada auricular.",
+    specs:{"General":[["Marca","M10"],["Modelo","M10 TWS"],["Tipo","In-ear, True Wireless"],["Color","Negro"]],
+      "Conectividad":[["Bluetooth","5.3"],["Alcance","Hasta 10 m"],["Emparejamiento","Automático al abrir el estuche"]],
+      "Batería":[["Estuche","Power bank 2000 mAh aprox."],["Autonomía auriculares","3 a 4 h por carga"],["Carga","USB-C"],["Indicador","Display LED digital"]],
+      "Funciones":[["Control","Táctil"],["Micrófono","Sí, para llamadas"],["Asistente de voz","Compatible"]]},
+    box:["2 auriculares","Estuche de carga","Cable USB","Gomitas de repuesto"]},
+  ps4:{desc:"Control inalámbrico original DualShock 4 en color Magma Red. Touchpad, barra de luz, sensores de movimiento, parlante integrado y salida de audio para auriculares.",
+    specs:{"General":[["Marca","Sony"],["Modelo","DualShock 4 (CUH-ZCT2)"],["Color","Rojo Magma"],["Compatibilidad","PS4 · PC · Android/iOS"]],
+      "Conectividad":[["Inalámbrico","Bluetooth"],["Por cable","Micro USB"],["Audio","Jack 3.5 mm"]],
+      "Funciones":[["Touchpad","Sí, clickeable"],["Vibración","Doble motor"],["Sensores","Giroscopio y acelerómetro"],["Parlante","Integrado"]],
+      "Batería":[["Tipo","Litio recargable 1000 mAh"],["Autonomía","4 a 8 h aprox."]]},
+    box:["Control DualShock 4","Manual"]},
+  kuromi:{desc:"Auriculares vincha inalámbricos con diseño de Kuromi. Plegables, livianos y con almohadillas acolchadas, ideales para chicos y fans de Sanrio.",
+    specs:{"General":[["Marca","Kuromi"],["Modelo","KE-300"],["Tipo","Over-ear / vincha"],["Color","Lila"]],
+      "Conectividad":[["Bluetooth","5.0"],["Alcance","10 m"],["Entrada auxiliar","Sí"]],
+      "Batería":[["Autonomía","Hasta 6 h"],["Carga","USB"]],
+      "Diseño":[["Plegable","Sí"],["Vincha ajustable","Sí"],["Micrófono","Integrado"]]},
+    box:["Auriculares","Cable de carga"]},
+  headset:{desc:"Auriculares gamer con iluminación LED RGB, parlantes de 40 mm para un sonido envolvente y micrófono flexible. Banda ajustable y almohadillas cómodas para sesiones largas.",
+    specs:{"General":[["Marca","GTC"],["Tipo","Headset gamer over-ear"],["Color","Negro con LED RGB"],["Compatibilidad","PC · PS4 · Notebook · Celular"]],
+      "Audio":[["Parlantes","40 mm"],["Impedancia","32 Ω"],["Respuesta de frecuencia","20 Hz – 20 kHz"]],
+      "Conectividad":[["Audio","Jack 3.5 mm"],["Iluminación","USB"],["Largo de cable","2 m aprox."]],
+      "Micrófono":[["Tipo","Omnidireccional flexible"],["Control","Volumen y mute en cable"]]},
+    box:["Headset","Adaptador doble jack"]},
+  silla1:{desc:"Silla gamer ergonómica con respaldo reclinable, almohadones de cabeza y lumbar, apoyabrazos acolchados y apoyapiés retráctil. Base con ruedas y giro de 360°.",
+    specs:{"General":[["Marca","Novohome"],["Color","Blanco y negro"],["Material","Cuero sintético PU"],["Peso máximo","120 kg"]],
+      "Ajustes":[["Reclinación","90° a 155°"],["Altura","Regulable con pistón a gas"],["Balanceo","Sí, con traba"],["Apoyapiés","Retráctil"]],
+      "Medidas":[["Alto total","120 – 130 cm"],["Ancho del asiento","52 cm"],["Profundidad","50 cm"]],
+      "Base":[["Tipo","Estrella de 5 puntas"],["Ruedas","Nylon, giro 360°"]]},
+    box:["Silla para armar","Almohadón cervical y lumbar","Herramientas de armado"]},
+  silla2:{desc:"Silla gamer ergonómica en rojo y negro, con respaldo reclinable, almohadones de cabeza y lumbar, apoyabrazos acolchados y apoyapiés retráctil.",
+    specs:{"General":[["Marca","Novohome"],["Color","Rojo y negro"],["Material","Cuero sintético PU"],["Peso máximo","120 kg"]],
+      "Ajustes":[["Reclinación","90° a 155°"],["Altura","Regulable con pistón a gas"],["Balanceo","Sí, con traba"],["Apoyapiés","Retráctil"]],
+      "Medidas":[["Alto total","120 – 130 cm"],["Ancho del asiento","52 cm"],["Profundidad","50 cm"]],
+      "Base":[["Tipo","Estrella de 5 puntas"],["Ruedas","Nylon, giro 360°"]]},
+    box:["Silla para armar","Almohadón cervical y lumbar","Herramientas de armado"]},
+  joypad:{desc:"Joystick para PC estilo dual shock, con conexión USB plug & play. Doble analógico, vibración y botones de gatillo para jugar cómodo en la compu.",
+    specs:{"General":[["Marca","UCOM"],["Modelo","PC Dual Shock Joypad"],["Color","Negro"],["Compatibilidad","PC Windows · PS2/PS3 (según modelo)"]],
+      "Conectividad":[["Conexión","USB 2.0"],["Largo de cable","1.5 m"],["Instalación","Plug & play"]],
+      "Funciones":[["Analógicos","2"],["Botones","12"],["Vibración","Sí"],["Modo analógico","Botón Analog"]]},
+    box:["Joystick"]},
+  samsung:{desc:"Auriculares in-ear con sonido sintonizado por AKG y conector USB Tipo C. Control remoto en el cable con micrófono para llamadas y gomitas de varios tamaños.",
+    specs:{"General":[["Marca","Samsung"],["Modelo","EO-IC100 (AKG)"],["Tipo","In-ear con cable"],["Color","Negro"]],
+      "Audio":[["Sonido","Sintonizado por AKG"],["Parlantes","Dos vías"],["Respuesta de frecuencia","20 Hz – 20 kHz"]],
+      "Conectividad":[["Conector","USB Tipo C"],["Largo del cable","1.2 m"]],
+      "Funciones":[["Control remoto","Volumen y play/pausa"],["Micrófono","Sí"]]},
+    box:["Auriculares","Gomitas de repuesto"]},
+  motorola:{desc:"Auriculares Motorola con conector USB Tipo C, sonido limpio y micrófono integrado. Ideales para celulares que no tienen entrada de auriculares.",
+    specs:{"General":[["Marca","Motorola"],["Modelo","Earbuds 3C-S"],["Tipo","In-ear con cable"],["Color","Negro"]],
+      "Audio":[["Drivers","10 mm"],["Sonido","Estéreo, sin pérdidas"]],
+      "Conectividad":[["Conector","USB Tipo C"],["Largo del cable","1.2 m"]],
+      "Funciones":[["Micrófono","Integrado"],["Control","Un botón"]]},
+    box:["Auriculares","Gomitas de repuesto"]},
+  mouse:{desc:"Mouse inalámbrico de diseño ergonómico, con receptor USB nano y conexión Bluetooth. Silencioso y liviano, ideal para la notebook o la oficina.",
+    specs:{"General":[["Marca","Aitech"],["Modelo","AI-202"],["Color","Negro"],["Uso","Diestro / zurdo"]],
+      "Conectividad":[["Inalámbrico","2.4 GHz + Bluetooth"],["Receptor","USB nano"],["Alcance","10 m"]],
+      "Rendimiento":[["Sensor","Óptico"],["DPI","800 / 1200 / 1600"],["Botones","4"]],
+      "Energía":[["Alimentación","1 pila AA"]]},
+    box:["Mouse","Receptor USB"]},
+  mousergb:{desc:"Mouse gamer con iluminación RGB y sensor óptico de hasta 1600 DPI. Diseño ergonómico con cable USB.",
+    specs:{"General":[["Marca","TKOT"],["Modelo","TK-M03"],["Color","Negro con LED RGB"]],
+      "Rendimiento":[["Sensor","Óptico"],["DPI","Hasta 1600"],["Botones","4"]],
+      "Conectividad":[["Conexión","USB"],["Largo de cable","1.3 m"]]},
+    box:["Mouse"]},
+  lightning:{desc:"Cable original para cargar y sincronizar iPhone, iPad y iPod con conector Lightning desde un puerto USB.",
+    specs:{"General":[["Marca","Apple"],["Modelo","MXLY2AM/A"],["Color","Blanco"],["Largo","1 m"]],
+      "Conectores":[["Extremo 1","Lightning"],["Extremo 2","USB-A"]],
+      "Funciones":[["Carga","Sí"],["Transferencia de datos","Sí"],["Compatibilidad","iPhone 5 en adelante con Lightning"]]},
+    box:["Cable Lightning a USB"]},
+  hdmi:{desc:"Cable HDMI con malla reforzada y conectores resistentes, compatible con resolución 4K. Ideal para TV, consolas, decodificadores y notebooks.",
+    specs:{"General":[["Marca","Bali"],["Modelo","BL21"],["Largo","1.5 m"],["Color","Negro y rojo"]],
+      "Video":[["Resolución máxima","4K @ 30 Hz"],["Versión","HDMI 1.4 / 2.0"],["Audio","Canal de retorno ARC"]],
+      "Construcción":[["Recubrimiento","Malla de nylon reforzada"],["Conectores","Bañados en oro"]]},
+    box:["Cable HDMI"]},
+  soporte:{desc:"Soporte de escritorio metálico y plegable para celular o tablet. Regulable en altura y ángulo, con base antideslizante. Perfecto para videollamadas, recetas o ver series.",
+    specs:{"General":[["Marca","GTC"],["Modelo","Office Prostand"],["Material","Aluminio"],["Color","Negro"]],
+      "Compatibilidad":[["Dispositivos","Celulares y tablets de 4\" a 12.9\""]],
+      "Ajustes":[["Ángulo","Regulable 0° a 270°"],["Altura","Regulable"],["Plegable","Sí"],["Base","Antideslizante"]]},
+    box:["Soporte"]},
+  tv:{desc:"Smart TV RCA de 32\" con Android TV, para ver tus apps favoritas como Netflix, YouTube y Disney+. Wi-Fi integrado, entradas HDMI y USB.",
+    specs:{"General":[["Marca","RCA"],["Modelo","RT-32A02"],["Tamaño de pantalla","32\""],["Tipo","LED"]],
+      "Imagen":[["Resolución","HD Ready 1366 x 768"],["Frecuencia","60 Hz"]],
+      "Smart":[["Sistema operativo","Android TV"],["Wi-Fi","Sí"],["Bluetooth","Sí"],["Control por voz","Sí, con Google Assistant"]],
+      "Conectividad":[["HDMI","2"],["USB","2"],["Salida óptica","Sí"]],
+      "Audio":[["Potencia","2 x 8 W"]]},
+    box:["Televisor","Control remoto","Patas de apoyo","Manual"]},
+  heladera:{desc:"Heladera con freezer superior y sistema No Frost, que evita la formación de hielo. Capacidad para toda la familia, estantes de vidrio templado y luz LED interior.",
+    specs:{"General":[["Marca","Enova"],["Tipo","Con freezer superior"],["Color","Gris / acero"],["Eficiencia energética","Clase A"]],
+      "Capacidad":[["Total","300 L"],["Heladera","230 L aprox."],["Freezer","70 L aprox."]],
+      "Funciones":[["Sistema","No Frost"],["Iluminación","LED"],["Estantes","Vidrio templado"],["Control de temperatura","Regulable"]],
+      "Medidas":[["Alto","170 cm"],["Ancho","60 cm"],["Profundidad","65 cm"]]},
+    box:["Heladera","Manual y garantía"]},
+  lavarropas:{desc:"Lavarropas automático de carga frontal con capacidad de 6 kg y centrifugado de 1000 rpm. Display digital, múltiples programas de lavado y bajo consumo de agua.",
+    specs:{"General":[["Marca","Enova"],["Tipo","Automático, carga frontal"],["Color","Blanco"],["Eficiencia energética","Clase A"]],
+      "Capacidad":[["Carga de lavado","6 kg"]],
+      "Rendimiento":[["Centrifugado","1000 rpm"],["Programas","15"],["Agua caliente","Sí, calienta el agua"]],
+      "Funciones":[["Display","Digital"],["Inicio diferido","Sí"],["Bloqueo para niños","Sí"]],
+      "Medidas":[["Alto","85 cm"],["Ancho","60 cm"],["Profundidad","47 cm"]]},
+    box:["Lavarropas","Manguera de entrada","Manual y garantía"]},
+  horno:{desc:"Horno eléctrico de 60 litros con 2000 W de potencia. Doble resistencia, convección, timer y control de temperatura. Ideal para pizzas, carnes y repostería.",
+    specs:{"General":[["Marca","Lusqtoff"],["Modelo","LQ-60"],["Capacidad","60 L"],["Color","Negro"]],
+      "Rendimiento":[["Potencia","2000 W"],["Temperatura","100 °C a 250 °C"],["Timer","Hasta 60 min"]],
+      "Funciones":[["Convección","Sí"],["Spiedo","Sí"],["Luz interior","Sí"]],
+      "Medidas":[["Alto","38 cm"],["Ancho","58 cm"],["Profundidad","42 cm"]]},
+    box:["Horno","Bandeja","Parrilla","Spiedo"]},
+  cocina:{desc:"Cocina semi-industrial a gas con horno con ladrillos refractarios, que distribuye mejor el calor. Hornallas de alto rendimiento y frente de acero inoxidable. Artefacto para uso comercial.",
+    specs:{"General":[["Marca","Usman"],["Modelo","Compact"],["Ancho","52 cm"],["Material","Acero inoxidable"]],
+      "Hornallas":[["Cantidad","4"],["Tipo","Semi-industriales"],["Rejillas","Hierro fundido"]],
+      "Horno":[["Tipo","Con ladrillos refractarios"],["Visor","Sí"],["Capacidad","60 L aprox."]],
+      "Gas":[["Tipo","Gas natural / envasado (multigas)"]]},
+    box:["Cocina","Rejillas y bandeja","Manual"]},
+};
 
 // ---------- carrito ----------
 let cart = {};
@@ -619,7 +837,7 @@ function update(){
   const ids=Object.keys(cart);
   $('items').innerHTML = ids.length ? ids.map(id=>{const p=byId(id),q=cart[id];return `
     <div class="item">
-      <img src="img/p/${p.img}" alt="">
+      <img src="${sm(p)}" alt="" loading="lazy" width="64" height="64">
       <div><h4>${p.name}</h4><div class="p">${money(p.price)} c/u</div>
         <div class="qty"><button data-q="${id}" data-d="-1" aria-label="Restar">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="Sumar">+</button></div></div>
       <div><div class="sub">${money(p.price*q)}</div><button class="rm" data-rm="${id}">Quitar</button></div>
@@ -629,7 +847,7 @@ function update(){
   $('checkout').style.display = ids.length ? '' : 'none';
 }
 
-grid.addEventListener('click',e=>{const b=e.target.closest('.add'); if(!b) return; add(b.dataset.id); b.classList.add('added'); b.innerHTML='✓ Agregado'; setTimeout(()=>{b.classList.remove('added');b.innerHTML=cartIcon+'Agregar al carrito'},1300);});
+grid.addEventListener('click',e=>{const b=e.target.closest('.add'); if(!b){const c=e.target.closest('[data-open]'); if(c) openDetail(c.dataset.open); return;} add(b.dataset.id); b.classList.add('added'); b.innerHTML='✓ Agregado'; setTimeout(()=>{b.classList.remove('added');b.innerHTML=cartIcon+'Agregar al carrito'},1300);});
 $('items').addEventListener('click',e=>{
   const q=e.target.closest('[data-q]'); if(q) setQty(q.dataset.q,(cart[q.dataset.q]||0)+ +q.dataset.d);
   const r=e.target.closest('[data-rm]'); if(r) setQty(r.dataset.rm,0);
@@ -650,6 +868,42 @@ $('sendWa').onclick=()=>{
   window.open(waLink(msg),'_blank','noopener');
 };
 update();
+
+// ---------- ficha de producto ----------
+let cur=null, mq=1;
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function openDetail(id, push=true){
+  const p=byId(id), d=DETAILS[id]||{specs:{},box:[]}; cur=p; mq=1; $('mQty').textContent=1;
+  const img=$('mImg');
+  img.src=sm(p); img.classList.add('loading'); img.alt=p.name;          // muestra al instante la miniatura ya descargada
+  const big=new Image(); big.onload=()=>{ if(cur===p){ img.src=big.src; img.classList.remove('loading'); } }; big.src=lg(p); // y recién ahí baja la grande
+  $('mBrand').textContent=p.brand; $('mName').textContent=p.name;
+  const model=(d.specs.General||[]).find(r=>r[0]==='Modelo');
+  $('mSku').textContent=(model?`Modelo: ${model[1]} · `:'')+`Categoría: ${p.cat}`;
+  $('mPrice').innerHTML=`<b>${money(p.price)}</b>`+(p.old?`<s>${money(p.old)}</s><span class="off">${Math.round((1-p.price/p.old)*100)}% OFF</span>`:'');
+  $('mHl').innerHTML=p.specs.map(s=>`<li>${esc(s)}</li>`).join('');
+  $('mDesc').textContent=d.desc||'';
+  $('mSpecs').innerHTML=Object.entries(d.specs).map(([g,rows])=>`<div class="spec-group"><h5>${esc(g)}</h5><table class="spec">${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table></div>`).join('');
+  $('mBox').innerHTML=(d.box||[]).map(b=>`<li>${esc(b)}</li>`).join('');
+  $('mAsk').href=waLink(`Hola LR! Quería consultar por: ${p.name} (${money(p.price)})`);
+  $('sheet').scrollTop=0;
+  $('modal').classList.add('open'); document.body.style.overflow='hidden';
+  if(push) history.pushState({p:id},'',`#producto-${id}`);
+}
+function closeDetail(fromPop=false){
+  if(!$('modal').classList.contains('open')) return;
+  $('modal').classList.remove('open'); document.body.style.overflow=''; cur=null;
+  if(!fromPop && history.state && history.state.p) history.back();
+}
+$('closeModal').onclick=()=>closeDetail(); $('modalBg').onclick=()=>closeDetail();
+$('mMinus').onclick=()=>{mq=Math.max(1,mq-1);$('mQty').textContent=mq};
+$('mPlus').onclick=()=>{mq++;$('mQty').textContent=mq};
+$('mAdd').onclick=()=>{ if(!cur) return; cart[cur.id]=(cart[cur.id]||0)+mq; save(); update(); toast(`✓ ${mq} x ${cur.name} agregado`); closeDetail(); setTimeout(openCart,250); };
+addEventListener('keydown',e=>{if(e.key==='Escape') closeDetail()});
+addEventListener('popstate',e=>{ if(e.state&&e.state.p) openDetail(e.state.p,false); else closeDetail(true); });
+// link directo a un producto (ej: .../#producto-tv)
+function fromHash(){ const m=location.hash.match(/^#producto-(\w+)$/); if(m&&byId(m[1])&&!(history.state&&history.state.p)){ history.replaceState(null,'',location.pathname); openDetail(m[1]); } }
+addEventListener('hashchange',fromHash); fromHash();
 
 // nav
 const nav=document.getElementById('nav');
